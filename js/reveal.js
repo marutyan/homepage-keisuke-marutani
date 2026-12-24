@@ -8,7 +8,8 @@ function revealImmediately(elements) {
   elements.forEach((element) => element.classList.add('is-visible'));
 }
 
-// .scroll-revealの要素を、その面積の15%以上が画面に入った時点で一度だけ表示する。
+// .scroll-revealの要素を、画面に入ったとIntersectionObserverが判定した時点で一度だけ表示する。
+// 0.15は判定の通知を受け取る境目で、15%以上見えていることを表示の条件にはしていない。
 // 動きを減らす設定の環境と、IntersectionObserverがない環境ではすぐに表示する。
 export function initScrollReveal() {
   const elements = Array.from(document.querySelectorAll('.scroll-reveal'));

@@ -3,7 +3,8 @@ function prefersReducedMotion() {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
-// 狭い画面ではサイドバーが本文の上に並ぶため、遷移後に本文の先頭まで移動する。
+// 幅900px以下では、遷移後に本文の先頭まで移動する。
+// トップページはサイドバーが画面一杯の高さで本文の上に並び、そのままでは本文が見えないため。
 // 900pxはCSSが1列表示へ切り替わる幅と同じ値にする。
 function scrollToArticleOnMobile() {
   if (window.innerWidth > 900) return;
