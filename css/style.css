@@ -1,6 +1,5 @@
-/* ============================================================
-   Marutyan Portfolio — CSS entry point
-   ============================================================ */
+/* 全ページが読み込むCSSの入口。同じ詳細度なら後のファイルが優先されるため、
+   画面幅の調整とアクセシビリティの指定を最後に置く。 */
 
 @import url("./tokens.css");
 @import url("./base.css");
@@ -8,10 +7,8 @@
 @import url("./timeline.css");
 @import url("./content.css");
 @import url("./cards.css");
-@import url("./controls.css");
 @import url("./skills.css");
 @import url("./footer.css");
 @import url("./motion.css");
 @import url("./responsive.css");
-@import url("./utilities.css");
 @import url("./accessibility.css");

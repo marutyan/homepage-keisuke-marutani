@@ -1,24 +1,69 @@
 # Keisuke Marutani Portfolio
 
-## 公開URL
+丸谷啓輔の研究、業績、経歴を日本語と英語で紹介する個人サイトです。Eleventyで静的なHTMLを生成し、GitHub Pagesで公開しています。
 
-- English: https://marutyan.github.io/homepage-keisuke-marutani/index.html
-- 日本語: https://marutyan.github.io/homepage-keisuke-marutani/index.ja.html
-- Timeline: https://marutyan.github.io/homepage-keisuke-marutani/archive.html
-- 経歴: https://marutyan.github.io/homepage-keisuke-marutani/archive.ja.html
+| ページ | English | 日本語 |
+| --- | --- | --- |
+| トップ | [index.html](https://marutyan.github.io/homepage-keisuke-marutani/index.html) | [index.ja.html](https://marutyan.github.io/homepage-keisuke-marutani/index.ja.html) |
+| 経歴 | [archive.html](https://marutyan.github.io/homepage-keisuke-marutani/archive.html) | [archive.ja.html](https://marutyan.github.io/homepage-keisuke-marutani/archive.ja.html) |
 
-## ローカル開発
+## 内容を更新する
+
+文章と一覧は`src/_data/`のJSONにあります。日本語と英語の両方を書き換えます。
+
+| 更新したい内容 | ファイル |
+| --- | --- |
+| 論文、発表 | `publications.json` |
+| 奨学金、助成 | `grants.json` |
+| 学歴、活動、インターンシップ | `timeline.json` |
+| 自己紹介、研究の関心、トップページの説明文 | `home.json` |
+| 氏名、所属、連絡先、SNS、Skills | `site.json` |
+
+論文のサムネイルは`images/`に置き、`publications.json`の`thumbnail`にパスと画像の幅、高さを書きます。論文と助成は`year`の新しい順に自動で並びます。
+
+## 手元で表示する
+
+Node.js 22を使います（CIと同じ版）。
 
 ```bash
-npm install --no-audit --no-fund
+npm ci
 npm run build
+npm run serve
+```
+
+`http://127.0.0.1:4173/index.html`を開きます。ファイルを変えたら`npm run build`をもう一度実行します。
+
+## テスト
+
+最初の一度だけ、テスト用のブラウザを入れます。
+
+```bash
+npx playwright install chromium
+```
+
+```bash
 npm test
 ```
 
-Eleventyは`src/`から公開用の`_site/`を生成します。Playwrightは生成後の`_site/`を対象に、日英ページ、テーマ、レスポンシブ表示、主要導線を検証します。
+サイトを生成し直してから、パソコンとスマートフォンの画面幅で、日英ページ、テーマ切替、配置、リンク、検索向けの情報を確かめます。フォントやアイコンを外部から読み込むため、インターネット接続が必要です。
 
-## デプロイ
+Node.js 26では、ブラウザの導入が展開の途中で止まることを確認しています。
 
-`master`へのpushまたはGitHub Actionsの手動実行により、検証済みの`_site/`をGitHub Pagesへ展開します。Pull Requestではbuildとブラウザ検証のみを実行し、公開環境へのdeployは行いません。
+## 公開
 
-GitHub Pagesの公開元は **GitHub Actions** に設定します。
+`master`へpushするか、GitHub Actionsを手動で実行すると、テストに通った`_site/`がGitHub Pagesへ公開されます。Pull Requestではテストだけを実行します。GitHub Pagesの公開元は「GitHub Actions」に設定します。
+
+## フォルダ構成
+
+| 場所 | 役割 |
+| --- | --- |
+| `src/*.njk` | 各ページ、`robots.txt`、`sitemap.xml`の出力元 |
+| `src/_data/` | サイトに載せる文章と一覧 |
+| `src/_includes/` | 共通の枠（`layouts/`）と、サイドバーや本文の部品（`components/`） |
+| `css/` | 見た目。`style.css`が他のファイルを読み込む |
+| `js/` | テーマ切替、ページ遷移、アニメーション。入口は`main.js` |
+| `images/` | プロフィール写真、研究室アイコン、論文のサムネイル |
+| `favicon_images/` | ブラウザのタブやホーム画面に出るアイコン |
+| `tests/` | Playwrightのテスト |
+| `.eleventy.js` | サイト生成の設定 |
+| `_site/` | 生成結果。Gitには入れない |

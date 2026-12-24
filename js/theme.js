@@ -1,5 +1,7 @@
+// 選んだテーマを保存するlocalStorageのキー。base.njkの先読みscriptも同じキーを読む。
 const STORAGE_KEY = 'theme';
 
+// 保存済みのテーマを返す。まだなければOSの配色設定に合わせる。
 export function getPreferredTheme() {
   const storedTheme = window.localStorage.getItem(STORAGE_KEY);
   if (storedTheme) return storedTheme;
@@ -9,6 +11,8 @@ export function getPreferredTheme() {
     : 'light';
 }
 
+// テーマをhtml要素のdata-themeへ反映して保存し、切替ボタンのアイコンと読み上げ用の状態もそろえる。
+// CSSはdata-themeを見て配色を切り替える。
 export function applyTheme(theme) {
   document.documentElement.setAttribute('data-theme', theme);
   window.localStorage.setItem(STORAGE_KEY, theme);
@@ -28,6 +32,8 @@ export function applyTheme(theme) {
   });
 }
 
+// 切替ボタンにlightとdarkを入れ替える処理を付ける。
+// ページ遷移のたびに呼ばれるため、重複して登録されないonclickへ代入する。
 export function bindThemeToggles() {
   document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
     button.onclick = () => {
