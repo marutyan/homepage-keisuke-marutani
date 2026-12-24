@@ -1,7 +1,10 @@
+// OSの「視差効果を減らす」設定を調べ、遷移後のスクロールを滑らかにするかどうかを決める。
 function prefersReducedMotion() {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
+// 狭い画面ではサイドバーが本文の上に並ぶため、遷移後に本文の先頭まで移動する。
+// 900pxはCSSが1列表示へ切り替わる幅と同じ値にする。
 function scrollToArticleOnMobile() {
   if (window.innerWidth > 900) return;
 
@@ -17,6 +20,8 @@ function scrollToArticleOnMobile() {
   }, 150);
 }
 
+// Swupを使い、サイト内のリンクを再読み込みなしのページ遷移にする。
+// 言語切替と別タブのリンクは対象外。Swupを読み込めない場合は通常のリンクとして動く。
 export function initPageTransitions({ onContentReplace, onPageView }) {
   if (typeof window.Swup === 'undefined') return null;
 
