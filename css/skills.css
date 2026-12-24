@@ -31,25 +31,3 @@
 [data-theme="dark"] .skill-chip {
   background: var(--nav-bg);
 }
-
-.skill-logo {
-  width: 1.2em;
-  height: 1.2em;
-}
-
-.skill-item-wrapper span {
-  font-size: 1em;
-  color: var(--text);
-}
-
-.skill-item-wrapper {
-  position: relative;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin: 0.25em 0 0;
-  height: 1.75em;
-  width: 5.125em;
-  padding: 0;
-  background: var(--accent-bg);
-}

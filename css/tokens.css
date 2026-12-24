@@ -5,7 +5,6 @@
   --text: #432;
   --text-light: #686870;
   --accent: #5bb7db;
-  --accent-bg: #ddf1fa;
   --accent-line: #3a8fb7;
   --accent-ui: #3a8fb7;
   --accent-title: #2e7d9e;
@@ -14,8 +13,6 @@
   --timeline-border: #eef0f3;
   --footer-bg: #3a8fb7;
   --footer-text: #fff;
-  --button-bg: #ccc;
-  --button-hover: #999;
   --content-max-width: min(72vw, 80rem);
   --font-primary: "Noto Sans JP", "Noto Sans", sans-serif;
   --font-brand: "Raleway", "Noto Sans JP", sans-serif;
@@ -29,7 +26,6 @@
   --text: #e0e0e0;
   --text-light: #a0a0a0;
   --accent: #6bc4e8;
-  --accent-bg: rgba(107, 196, 232, 0.18);
   --accent-line: #5bb7db;
   --accent-ui: #6bc4e8;
   --accent-title: #7ecce8;
@@ -38,6 +34,4 @@
   --timeline-border: #25253e;
   --footer-bg: #1a3a5c;
   --footer-text: #a0dff5;
-  --button-bg: #2a2a40;
-  --button-hover: #3a3a55;
 }

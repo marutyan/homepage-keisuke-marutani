@@ -178,15 +178,6 @@
     line-height: 1.5;
   }
 
-  .content-list .bib-item .paper-title {
-    font-size: 16px;
-    margin-bottom: 0.2rem;
-  }
-
-  .content-list .bib-item .paper-info {
-    font-size: 12px;
-  }
-
   .subtitle {
     font-size: 22px;
     padding-left: 12px;
@@ -198,19 +189,6 @@
 
   .subtitle-container {
     margin-bottom: 1em;
-  }
-
-  .subtitle-container .subtitle-en {
-    font-size: 18px;
-  }
-
-  .content-list .other-item .other-item-title {
-    font-size: 16px;
-    margin-bottom: 0.1rem;
-  }
-
-  .content-list .other-item .other-item-info {
-    font-size: 12px;
   }
 
   footer {
