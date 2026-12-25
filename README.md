@@ -7,6 +7,14 @@
 | トップ | [index.html](https://marutyan.github.io/homepage-keisuke-marutani/index.html) | [index.ja.html](https://marutyan.github.io/homepage-keisuke-marutani/index.ja.html) |
 | 経歴 | [archive.html](https://marutyan.github.io/homepage-keisuke-marutani/archive.html) | [archive.ja.html](https://marutyan.github.io/homepage-keisuke-marutani/archive.ja.html) |
 
+## 仕組み
+
+![サイトの生成と公開の流れ](docs/architecture.png)
+
+5個のJSONに書いた原稿を、Eleventyが共通のテンプレートへ流し込み、日英4ページを`_site/`へ生成します。CSS、JavaScript、画像はそのまま複製します。
+
+生成した`_site/`は、PlaywrightがChromiumのパソコンとスマートフォンの2通りの画面で検査し、合格すると作り直さずにGitHub Pagesへ公開します。公開まで進むのは`master`へのpushと手動実行だけで、Pull Requestでは検査だけを行います。図のページは配置を写した見取り図です。
+
 ## 内容を更新する
 
 文章と一覧は`src/_data/`のJSONにあります。日本語と英語の両方を書き換えます。
